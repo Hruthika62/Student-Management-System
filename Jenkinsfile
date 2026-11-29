@@ -1,4 +1,5 @@
 
+
 pipeline {
     agent any
 
@@ -10,17 +11,16 @@ pipeline {
             }
         }
 
-        stage('Install Dependencies') {
+        stage('Verify Docker') {
             steps {
-                echo 'Installing Python dependencies'
-                bat 'python --version'
-                bat 'pip install -r requirements.txt'
+                echo 'Checking Docker installation'
+                bat 'docker version'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                echo 'Building Docker image'
+                echo 'Building Student Management System Docker image'
                 bat 'docker build -t student-management-system:latest .'
             }
         }
@@ -41,3 +41,5 @@ pipeline {
         }
     }
 }
+
+        
